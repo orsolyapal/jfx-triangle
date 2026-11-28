@@ -42,15 +42,32 @@ public class TriangleController {
         boolean isGoodInput = true;
 
         if (baseStr.isEmpty() || heightStr.isEmpty()){
+            isGoodInput = false;
+        }
+
+        if (!baseStr.matches("[0-9.]+") || !heightStr.matches("[0-9.]+")){
+            isGoodInput = false;
+        }
+
+        double base = 0;
+        double height = 0;
+        if (isGoodInput){
+            base = Double.parseDouble(baseStr);
+            height = Double.parseDouble(heightStr);
+
+            if (base <=0 || height <=0){
+                isGoodInput = false;
+            }
+        }
+        
+        if (!isGoodInput){
             System.err.println("Please enter a value for base and height");
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Error");
             alert.setHeaderText("Missing Input");
             alert.setContentText("Please enter a value for base and height");
-            alert.showAndWait();
-        } else {
-            double base = Double.parseDouble(baseStr);
-            double height = Double.parseDouble(heightStr);
+            alert.show();
+        } else {           
             double area = base * height/2;
             //areaTxtFld.setText(String.valueOf(area));
             areaTxtFld.setText(Double.toString(area));
