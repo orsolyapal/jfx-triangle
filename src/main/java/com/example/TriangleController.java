@@ -36,7 +36,10 @@ public class TriangleController {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("About");
         alert.setHeaderText("Triangle Area Calculator");
-        alert.setContentText("Triangle \nVersion 1.0 \nCopyright © 2026, Pál Orsolya\n Pál Orsolya\nLicense: MIT License");
+        alert.setContentText("Triangle \nVersion 1.0 \n"+
+        "Copyright © 2026, Pál Orsolya\n"+
+        " Pál Orsolya\nLicense: MIT License");
+        alert.initOwner(App.currentStage);
         alert.showAndWait();
     }
 
@@ -71,6 +74,7 @@ public class TriangleController {
             alert.setTitle("Error");
             alert.setHeaderText("Missing Input");
             alert.setContentText("Please enter a value for base and height");
+            alert.initOwner(App.currentStage);
             alert.show();
         } else {           
             double area = base * height/2;
