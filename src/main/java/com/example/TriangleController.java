@@ -45,43 +45,69 @@ public class TriangleController {
 
     @FXML
     void onClickCalcBtn(ActionEvent event) {
-        String baseStr = baseTxtFld.getText();  
-        String heightStr = heightTxtFld.getText();
+        TriangleDto triangleDto = getTriangleData();
         boolean isGoodInput = true;
 
-        if (baseStr.isEmpty() || heightStr.isEmpty()){
-            isGoodInput = false;
-        }
+        isGoodInput = isNotEmpty(triangleDto) && isNumber(triangleDto);              
 
-        if (!baseStr.matches("[0-9.]+") || !heightStr.matches("[0-9.]+")){
-            isGoodInput = false;
-        }
-
-        double base = 0;
-        double height = 0;
+        Triangle triangle = new Triangle();
         if (isGoodInput){
-            base = Double.parseDouble(baseStr);
-            height = Double.parseDouble(heightStr);
-
-            if (base <=0 || height <=0){
-                isGoodInput = false;
-            }
+            triangle = new Triangle(
+                Double.parseDouble(triangleDto.baseStr), 
+                Double.parseDouble(triangleDto.heightStr));
+            isGoodInput = triangle.isValidNumber();
         }
         
-        if (!isGoodInput){
-            System.err.println("Please enter a value for base and height");
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Error");
-            alert.setHeaderText("Missing Input");
-            alert.setContentText("Please enter a value for base and height");
-            alert.initOwner(App.currentStage);
-            alert.show();
-        } else {           
-            double area = base * height/2;
-            //areaTxtFld.setText(String.valueOf(area));
-            areaTxtFld.setText(Double.toString(area));
+        if (isGoodInput){                    
+             triangle.calculateArea();            
         }
+        showResult(isGoodInput, triangle.getArea());
     }   
+
+    private TriangleDto getTriangleData(){
+        TriangleDto triangleDto = new TriangleDto();
+        triangleDto.baseStr = baseTxtFld.getText();
+        triangleDto.heightStr = heightTxtFld.getText();
+        return triangleDto;
+    }
+
+    private boolean isNotEmpty(TriangleDto triangleDto){
+        if (triangleDto.baseStr.isEmpty() || triangleDto.heightStr.isEmpty()){
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isNumber(TriangleDto triangleDto){
+        if (triangleDto.baseStr.matches("[0-9.]+") && triangleDto.heightStr.matches("[0-9.]+")){
+            return true;
+        }
+        return false;
+    }
+
+
+
+    private double calculateArea(double base, double height){
+        return base * height / 2;
+    }
+    
+    private void showResult(boolean isGoodInput, double area){
+        if (isGoodInput){
+            areaTxtFld.setText(Double.toString(area));
+        } else {
+            System.err.println("Please enter a value for base and height");
+            showInputError();
+        }
+    }
+
+    private void showInputError(){
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Error");
+        alert.setHeaderText("Invalid Input");
+        alert.setContentText("Please enter a valid number for base and height");
+        alert.initOwner(App.currentStage);
+        alert.show();
+    }
 
     @FXML
     void onClickDeleteBtn(ActionEvent event) {
@@ -94,5 +120,6 @@ public class TriangleController {
     void onClickExitBtn(ActionEvent event) {
         Platform.exit();
     }
+
 
 }
