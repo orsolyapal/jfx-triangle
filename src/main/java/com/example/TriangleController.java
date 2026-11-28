@@ -32,7 +32,11 @@ public class TriangleController {
 
     @FXML
     void onClickAboutBtn(ActionEvent event) {
-
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("About");
+        alert.setHeaderText("Triangle Area Calculator");
+        alert.setContentText("Triangle \nVersion 1.0 \nCopyright © 2026, Pál Orsolya\n Pál Orsolya\nLicense: MIT License");
+        alert.showAndWait();
     }
 
     @FXML
