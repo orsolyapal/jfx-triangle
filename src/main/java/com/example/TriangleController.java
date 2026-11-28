@@ -1,0 +1,72 @@
+package com.example;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+public class TriangleController {
+
+    @FXML
+    private Button aboutBtn;
+
+    @FXML
+    private Button deleteBtn;
+
+    @FXML
+    private Button exitBtn;
+
+    @FXML
+    private TextField areaTxtFld;
+
+    @FXML
+    private TextField baseTxtFld;
+    
+    @FXML
+    private TextField heightTxtFld;
+
+    @FXML
+    private Label titleLbl;
+
+    @FXML
+    void onClickAboutBtn(ActionEvent event) {
+
+    }
+
+    @FXML
+    void onClickCalcBtn(ActionEvent event) {
+        String baseStr = baseTxtFld.getText();  
+        String heightStr = heightTxtFld.getText();
+        boolean isGoodInput = true;
+
+        if (baseStr.isEmpty() || heightStr.isEmpty()){
+            System.err.println("Please enter a value for base and height");
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Error");
+            alert.setHeaderText("Missing Input");
+            alert.setContentText("Please enter a value for base and height");
+            alert.showAndWait();
+        } else {
+            double base = Double.parseDouble(baseStr);
+            double height = Double.parseDouble(heightStr);
+            double area = base * height/2;
+            //areaTxtFld.setText(String.valueOf(area));
+            areaTxtFld.setText(Double.toString(area));
+        }
+    }   
+
+    @FXML
+    void onClickDeleteBtn(ActionEvent event) {
+        baseTxtFld.setText("");
+        heightTxtFld.setText("");
+        areaTxtFld.setText(""); 
+    }
+
+    @FXML
+    void onClickExitBtn(ActionEvent event) {
+
+    }
+
+}
