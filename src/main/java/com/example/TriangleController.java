@@ -38,7 +38,7 @@ public class TriangleController {
         alert.setHeaderText("Triangle Area Calculator");
         alert.setContentText("Triangle \nVersion 1.0 \n"+
         "Copyright © 2026, Pál Orsolya\n"+
-        " Pál Orsolya\nLicense: MIT License");
+        "Pál Orsolya\nLicense: MIT License");
         alert.initOwner(App.currentStage);
         alert.showAndWait();
     }
@@ -83,12 +83,6 @@ public class TriangleController {
             return true;
         }
         return false;
-    }
-
-
-
-    private double calculateArea(double base, double height){
-        return base * height / 2;
     }
     
     private void showResult(boolean isGoodInput, double area){
